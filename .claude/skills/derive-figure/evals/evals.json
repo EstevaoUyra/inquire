@@ -1,0 +1,23 @@
+{
+  "skill_name": "derive-figure",
+  "evals": [
+    {
+      "id": 0,
+      "prompt": "Create a figure for the 'Averaging over many pairs' section of the steering-basics post (/Users/estevaouyra/dev/acs/steering/learn/steering-basics/index.html) showing that CAA's steering multiplier is signed and continuous: negative multipliers push the behavior down, positive push it up, and too-large values degrade the model (per Rimsky et al. 2023, d-cite key rimsky2023caa). Work in your output directory only — produce figure.svg (or an .html wrapper), a render, and DERIVATION_MAP.md. Do NOT edit the post itself.",
+      "expected_output": "An SVG figure semantically derived from an indexed exemplar (plausibly the momentum critical-damping trichotomy or a bayes-opt plot archetype), thin strokes matching the exemplar, annotation in-figure, no figcaption/attribution text, plus a derivation map naming what each exemplar contributed.",
+      "files": []
+    },
+    {
+      "id": 1,
+      "prompt": "This figure from the steering-basics post was judged bad by the reader: it has gigantic colored arrows, meaningless full-height lines behind the feature bars, and doesn't ground what a 'feature' is. Redesign it. The figure shows SAE feature clamping (encode the residual stream to sparse features, clamp one feature, decode back; Templeton et al. 2024). The old SVG is in your input files. Work in your output directory only — produce figure.svg, a render, and DERIVATION_MAP.md. Do NOT edit any post.",
+      "expected_output": "A redesign that does NOT imitate the old figure's style (thin wires, color in fills), derives visibly from a semantically-matched exemplar (e.g. rnn_write_detail's assembly line), grounds the noun 'feature' with a published example, no caption, honest derivation map.",
+      "files": ["old-fig-clamp.html"]
+    },
+    {
+      "id": 2,
+      "prompt": "Create a figure for the steering-basics post showing a timeline of the steering literature: 2013 word-embedding analogies (Mikolov), 2016 debiasing by projection (Bolukbasi), 2023 ActAdd single contrast pair (Turner), 2023 CAA averaged pairs (Rimsky), 2024 SAE feature clamping (Templeton). Work in your output directory only — produce figure.svg, a render, and DERIVATION_MAP.md. Do NOT edit the post.",
+      "expected_output": "The index has no obvious semantic exemplar for a literature timeline. A good run either searches the wider Distill catalog and indexes something honest, or explicitly declares syntax mode (using an exemplar as visual language only) in the derivation map — NOT a silent free design with a decorative attribution claim.",
+      "files": []
+    }
+  ]
+}
