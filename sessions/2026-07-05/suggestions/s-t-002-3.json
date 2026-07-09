@@ -1,0 +1,10 @@
+{
+  "id": "s-t-002-3",
+  "thread": "t-002",
+  "title": "Fix the same overclaim where it recurs: the '100 words' summary box",
+  "note": "This is the exact sentence m-002 originally flagged ('the residual stream ... is where steering intervenes'), still unpatched — the section opener (s-t-002-1) got rewritten, but the pattern recurs here in the recap box. Same fix, same non-hedged reason, condensed to fit a 100-word summary.",
+  "type": "replace",
+  "anchor_html": "    against every vocabulary entry to score the next token. That running\n    vector — the residual stream — is the model's working memory, and it is\n    where steering intervenes.",
+  "quote": "That running vector — the residual stream — is the model's working memory, and it is where steering intervenes.",
+  "content": "    against every vocabulary entry to score the next token. That running\n    vector — the residual stream — is the model's working memory: every\n    layer's output lands there and nothing later reads anywhere else, which\n    is why the cheapest steering methods intervene directly in it."
+}

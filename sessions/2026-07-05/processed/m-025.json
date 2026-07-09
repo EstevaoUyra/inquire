@@ -1,0 +1,10 @@
+{
+  "type": "message",
+  "role": "user",
+  "thread": "t-001",
+  "id": "m-025",
+  "newThread": false,
+  "time": "2026-07-07T10:32:49.320Z",
+  "text": "Generate this latter version again, using the new line linter",
+  "context": null
+}

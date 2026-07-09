@@ -1,0 +1,20 @@
+{
+  "type": "message",
+  "role": "user",
+  "thread": "t-002",
+  "id": "m-024",
+  "newThread": false,
+  "time": "2026-07-07T10:32:05.654Z",
+  "text": "",
+  "annotations": [
+    {
+      "kind": "comment",
+      "target": {
+        "suggestion": "s-t-002-1"
+      },
+      "quote": "Rewrite the section opener around why ActAdd/CAA/SAE clamping target the stream, not a hedged universal claim",
+      "comment": "I'd like something introducing the residual stream. \"The residual stream is not given too much focus on common diagrams, but can be thought of as the **backbone** of the transformer architecture. Each attention block...\". And then, you can introduce about its choice for steering in the end of the section"
+    }
+  ],
+  "context": null
+}

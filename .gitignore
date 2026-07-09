@@ -1,0 +1,4 @@
+# Throwaway candidate renders / working files from figure iteration.
+# Real provenance (answers, suggestions, assets, processed, threads.json,
+# chat.jsonl) is kept.
+sessions/*/scratch/

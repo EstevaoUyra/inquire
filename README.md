@@ -4,11 +4,24 @@ Meta-repository about **doing interactive articles** — references, learnings,
 and craft notes for distill.pub-style publications. The reading side of the
 work; actual articles live in their own project repos.
 
+Also home of the **inquire server** ([server/](server/README.md)): a wrapper
+that makes any static post Claude-interactive — select text or a figure in
+the browser, ask a question, and a Claude Code session answers in a sidebar
+or edits the post live (auto-reload). Chats are logged under `sessions/`.
+
+```sh
+node server/serve.js <post-dir> [port]
+```
+
 ## Contents
 
 - [learnings.md](learnings.md) — distilled, opinionated principles: design
   checklist (five affordances), interactivity tiers, prose–visual rules,
   tooling stance, anti-patterns. **Start here.**
+- [references/figures/](references/figures/README.md) — **figure index**:
+  exemplar diagrams (Distill, CC-BY) with archetype descriptions, SVG
+  source, and previews. Every figure we make derives from an entry here —
+  process in [.claude/skills/derive-figure/](.claude/skills/derive-figure/SKILL.md).
 - [references/](references/) — one summary file per source, with provenance
   frontmatter (source, date-read, tool, perspective, known_gaps):
   - [2020-hohman-communicating-with-interactive-articles.md](references/2020-hohman-communicating-with-interactive-articles.md)

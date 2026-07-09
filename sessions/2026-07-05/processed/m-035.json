@@ -1,0 +1,10 @@
+{
+  "type": "message",
+  "role": "user",
+  "thread": "t-001",
+  "id": "m-035",
+  "newThread": false,
+  "time": "2026-07-07T20:37:21.537Z",
+  "text": "I thought we had prohibited dashed lines.",
+  "context": null
+}

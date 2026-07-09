@@ -1,0 +1,10 @@
+{
+  "type": "message",
+  "role": "user",
+  "thread": "t-002",
+  "id": "m-027",
+  "newThread": false,
+  "time": "2026-07-07T11:08:53.553Z",
+  "text": "I want you to use this structure for the image in the end: https://miro.medium.com/v2/resize:fit:876/1*7sjcgd_nyODdLbZSxyxz_g.png This is the current architecture of transformer blocks.\n\nYou should make you SVG version of this. \nThen, show the equations inside each block. That's how we can point to the weights: we point to the weights matrix in the equation inside the specific block.",
+  "context": null
+}

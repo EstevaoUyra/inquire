@@ -1,0 +1,10 @@
+{
+  "type": "message",
+  "role": "user",
+  "thread": "t-001",
+  "id": "m-019",
+  "newThread": false,
+  "time": "2026-07-06T19:15:57.130Z",
+  "text": "I like H. But I don't like the arrows you're using. Which type of arrows are they? How do they compare with the arrows used in \"Steering with one pair of prompts\" images?",
+  "context": null
+}

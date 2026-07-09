@@ -1,0 +1,15 @@
+{
+  "type": "message",
+  "role": "user",
+  "thread": "t-002",
+  "id": "m-002",
+  "newThread": true,
+  "time": "2026-07-06T17:01:55.393Z",
+  "text": "Is this true for every steering method? Or is this true for the steering methods we are showing in the post?",
+  "context": {
+    "type": "selection",
+    "quote": "the residual stream — is the model's working memory, and it is where steering intervenes",
+    "paragraph": null,
+    "section": "The residual stream"
+  }
+}

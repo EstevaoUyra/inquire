@@ -1,0 +1,29 @@
+{
+  "type": "message",
+  "role": "user",
+  "thread": "t-002",
+  "id": "m-009",
+  "newThread": false,
+  "time": "2026-07-06T18:03:53.286Z",
+  "text": "Yes! That makes sense. The reasoning behind the stream as default should be the main point of the residual stream section.",
+  "annotations": [
+    {
+      "kind": "comment",
+      "target": {
+        "message": "a-m-003",
+        "role": "agent"
+      },
+      "quote": "Why go finer, to heads: precision and evidence. ITI's probes found truthfulness information concentrated in a few dozen heads out of a thousand; shifting only those, each along its own probe direction, touches far less of the computation than a blunt stream-wide push — fewer side effects for the same behavioral change. The cost is you need labeled data to train the probes and a search to find the right heads. There's a scientific payoff too: a head-level intervention that works is evidence about",
+      "comment": "This is very interesting insight. We should have this discussion down below when talking about the design space and comparing with different methods"
+    },
+    {
+      "kind": "like",
+      "target": {
+        "message": "a-m-003",
+        "role": "agent"
+      },
+      "quote": "Why the stream is the default: it's the bottleneck. Every component reads from it and writes into it, so a concept represented anywhere in the layer is mixed into the stream — you don't need to know which head or neuron computes \"sycophancy\" to find its direction there. One hook, one vector, and the edit is guaranteed to be seen by every later layer. That's also why it suits the simple methods: contrast pairs give you a stream-space direction for free, no training needed."
+    }
+  ],
+  "context": null
+}

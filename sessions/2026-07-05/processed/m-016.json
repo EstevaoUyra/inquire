@@ -1,0 +1,10 @@
+{
+  "type": "message",
+  "role": "user",
+  "thread": "t-001",
+  "id": "m-016",
+  "newThread": false,
+  "time": "2026-07-06T18:57:09.255Z",
+  "text": "Let's try again",
+  "context": null
+}

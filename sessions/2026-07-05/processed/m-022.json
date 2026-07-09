@@ -1,0 +1,10 @@
+{
+  "type": "message",
+  "role": "user",
+  "thread": "t-001",
+  "id": "m-022",
+  "newThread": false,
+  "time": "2026-07-06T19:25:47.015Z",
+  "text": "Did you answer me which type of lines are they? Or did you go around implementing things?",
+  "context": null
+}

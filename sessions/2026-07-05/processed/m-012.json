@@ -1,0 +1,28 @@
+{
+  "type": "message",
+  "role": "user",
+  "thread": "t-002",
+  "id": "m-012",
+  "newThread": false,
+  "time": "2026-07-06T18:35:28.439Z",
+  "text": "",
+  "annotations": [
+    {
+      "kind": "comment",
+      "target": {
+        "suggestion": "s-t-002-2"
+      },
+      "quote": "Add the effort-vs-precision trade-off comparison to the design-space section",
+      "comment": "This deserves a diagram with the transformer architecture and some pointers to each place steering could be done. E.g. arrow to head ,and text (\"Precision and evidence. ITI's probes found...\""
+    },
+    {
+      "kind": "comment",
+      "target": {
+        "suggestion": "s-t-002-1"
+      },
+      "quote": "Add the stream-as-bottleneck paragraph as the payoff of the residual-stream section",
+      "comment": "This is not the correct place for this. Look how \"The residual stream\" section starts"
+    }
+  ],
+  "context": null
+}

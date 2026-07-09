@@ -1,0 +1,10 @@
+{
+  "type": "message",
+  "role": "user",
+  "thread": "t-001",
+  "id": "m-011",
+  "newThread": false,
+  "time": "2026-07-06T18:29:43.328Z",
+  "text": "Great. I want to keep the MLP visible, but I do want to make it smaller and occupying less space, so that the overall schematic feels better. \n\nI think this is a good thing to have a few candidates. All of them should have the residual streams as horizontal lines, and some boxes reading and writing back. But how to better show these boxes and connect the different tokens is something to test.",
+  "context": null
+}

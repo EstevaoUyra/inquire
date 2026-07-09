@@ -1,0 +1,128 @@
+  <figure class="l-body-outset" id="fig-sites">
+    <script type="application/json" data-figlines>
+{
+  "params": { "departK": 0.35, "arriveK": 0.35 },
+  "nodes": {
+    "pAread_top":  { "x": 200, "y": 70,  "r": 1 },
+    "pAread_bot":  { "x": 200, "y": 112, "r": 1 },
+    "pAwrite_bot": { "x": 250, "y": 112, "r": 1 },
+    "plusA":       { "x": 250, "y": 70,  "r": 9 },
+    "pMread_top":  { "x": 500, "y": 70,  "r": 1 },
+    "pMread_bot":  { "x": 500, "y": 112, "r": 1 },
+    "pMwrite_bot": { "x": 550, "y": 112, "r": 1 },
+    "plusM":       { "x": 550, "y": 70,  "r": 9 },
+    "siteStream":  { "x": 100, "y": 70,  "r": 5 },
+    "siteHead":    { "x": 278, "y": 150, "r": 5 },
+    "siteWeights": { "x": 578, "y": 150, "r": 5 },
+    "colStream":   { "x": 165, "y": 258, "r": 1 },
+    "colHead":     { "x": 435, "y": 258, "r": 1 },
+    "colWeights":  { "x": 705, "y": 258, "r": 1 }
+  },
+  "connectors": [
+    { "id": "readA",  "from": "pAread_top",  "to": "pAread_bot",  "depart": "down", "arrive": "down", "class": "read"  },
+    { "id": "writeA", "from": "pAwrite_bot", "to": "plusA",       "depart": "up",   "arrive": "up",   "class": "write" },
+    { "id": "readM",  "from": "pMread_top",  "to": "pMread_bot",  "depart": "down", "arrive": "down", "class": "read"  },
+    { "id": "writeM", "from": "pMwrite_bot", "to": "plusM",       "depart": "up",   "arrive": "up",   "class": "write" },
+    { "id": "leaderStream",  "from": "siteStream",  "to": "colStream",  "depart": "down", "arrive": "up", "class": "leader" },
+    { "id": "leaderHead",    "from": "siteHead",    "to": "colHead",    "depart": "down", "arrive": "up", "class": "leader" },
+    { "id": "leaderWeights", "from": "siteWeights", "to": "colWeights", "depart": "down", "arrive": "up", "class": "leader" }
+  ]
+}
+    </script>
+    <svg viewBox="0 0 880 420" role="img" aria-label="Where steering attaches, drawn in the same left-to-right residual-stream style as the earlier figures: one layer's attention and MLP blocks read the stream and add back at circled plus nodes, with three orange markers — on the stream itself, on the attention block, and on the MLP block — each linked by a leader to a titled note describing what that attachment choice costs and buys.">
+      <defs>
+        <marker id="sit-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+          <path d="M 0 0 L 10 5 L 0 10 z" fill="#4a6fa5"/>
+        </marker>
+        <marker id="sit-g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+          <path d="M 0 0 L 10 5 L 0 10 z" fill="#8c9bb3"/>
+        </marker>
+        <g id="sit-plus">
+          <circle r="8.5" fill="#e3eaf3" stroke="#4a6fa5" stroke-width="1.3"/>
+          <path d="M -4 0 H 4 M 0 -4 V 4" stroke="#4a6fa5" stroke-width="1.6" stroke-linecap="round"/>
+        </g>
+        <g id="sit-dot">
+          <circle r="5" fill="#d9622b" stroke="#fff" stroke-width="1.4"/>
+        </g>
+      </defs>
+
+      <text x="48" y="24" font-size="11" fill="#6b7280">every method also chooses <tspan font-style="italic">where to attach</tspan> — three published choices, marked below:</text>
+
+      <!-- layer capsule -->
+      <rect x="130" y="94" width="470" height="90" rx="10" fill="#f0f2f5" stroke="#d5dae0"/>
+      <text x="365" y="202" text-anchor="middle" font-size="10.5" fill="#6b7280">layer &#8467;, opened up</text>
+
+      <!-- the stream -->
+      <line x1="48" y1="70" x2="800" y2="70" stroke="#4a6fa5" stroke-width="1.6" marker-end="url(#sit-b)"/>
+      <text x="30" y="74" text-anchor="middle" font-size="13" fill="#4a6fa5">h&#8467;</text>
+      <text x="812" y="74" font-size="10.5" fill="#6b7280">to layer &#8467;+1</text>
+
+      <!-- attention block -->
+      <rect x="170" y="112" width="110" height="40" rx="8" fill="#fff" stroke="#8c9bb3"/>
+      <text x="225" y="136.5" text-anchor="middle" font-size="10.5" fill="#6b7280">attention</text>
+      <text x="225" y="168" text-anchor="middle" font-size="9.5" fill="#8c9bb3">(any one of its H heads)</text>
+
+      <!-- MLP block -->
+      <rect x="470" y="112" width="110" height="40" rx="8" fill="#fff" stroke="#8c9bb3"/>
+      <text x="525" y="136.5" text-anchor="middle" font-size="10.5" fill="#6b7280">MLP</text>
+      <text x="525" y="168" text-anchor="middle" font-size="9.5" fill="#8c9bb3">(writes via matrix W)</text>
+
+      <!-- generated connectors (figlines) -->
+      <path data-conn="readA" stroke="#8c9bb3" stroke-width="1.4" stroke-dasharray="4 3" fill="none" marker-end="url(#sit-g)" d="M 200 71 C 200 85.7, 200 127.7, 200 113"/>
+      <path data-conn="writeA" stroke="#8c9bb3" stroke-width="1.4" fill="none" marker-end="url(#sit-g)" d="M 250 111 C 250 93.5, 250 43.5, 250 61"/>
+      <path data-conn="readM" stroke="#8c9bb3" stroke-width="1.4" stroke-dasharray="4 3" fill="none" marker-end="url(#sit-g)" d="M 500 71 C 500 85.7, 500 127.7, 500 113"/>
+      <path data-conn="writeM" stroke="#8c9bb3" stroke-width="1.4" fill="none" marker-end="url(#sit-g)" d="M 550 111 C 550 93.5, 550 43.5, 550 61"/>
+      <path data-conn="leaderStream" stroke="#9aa2ad" stroke-width="1" stroke-dasharray="4 3" fill="none" d="M 100 75 C 100 142.64, 165 189.36, 165 257"/>
+      <path data-conn="leaderHead" stroke="#9aa2ad" stroke-width="1" stroke-dasharray="4 3" fill="none" d="M 278 155 C 278 220.53, 435 191.47, 435 257"/>
+      <path data-conn="leaderWeights" stroke="#9aa2ad" stroke-width="1" stroke-dasharray="4 3" fill="none" d="M 578 155 C 578 212.01, 705 199.99, 705 257"/>
+
+      <!-- the two adds -->
+      <use href="#sit-plus" x="250" y="70"/>
+      <use href="#sit-plus" x="550" y="70"/>
+
+      <!-- the three attachment sites -->
+      <use href="#sit-dot" x="100" y="70"/>
+      <use href="#sit-dot" x="278" y="150"/>
+      <use href="#sit-dot" x="578" y="150"/>
+
+      <!-- titled note columns -->
+      <g>
+        <line x1="60" y1="278" x2="270" y2="278" stroke="#23272e" stroke-width="1"/>
+        <text x="165" y="296" text-anchor="middle" font-size="12.5" font-weight="600" fill="#23272e">The stream &#8212; cheap and coarse</text>
+        <g font-size="11" fill="#6b7280">
+          <text x="60" y="314">One hook between two layers, and a</text>
+          <text x="60" y="329">contrast pair yields a direction with</text>
+          <text x="60" y="344">no training at all. ActAdd, CAA, and</text>
+          <text x="60" y="359">feature clamping all write here &#8212; but</text>
+          <text x="60" y="374">the push is felt by everything</text>
+          <text x="60" y="389">downstream.</text>
+        </g>
+      </g>
+      <g>
+        <line x1="330" y1="278" x2="540" y2="278" stroke="#23272e" stroke-width="1"/>
+        <text x="435" y="296" text-anchor="middle" font-size="12.5" font-weight="600" fill="#23272e">One head&#8217;s output &#8212; surgical</text>
+        <g font-size="11" fill="#6b7280">
+          <text x="330" y="314">Precision and evidence: ITI&#8217;s probes</text>
+          <text x="330" y="329">found truthfulness in a few dozen</text>
+          <text x="330" y="344">heads out of a thousand; shifting</text>
+          <text x="330" y="359">only those touches far less of the</text>
+          <text x="330" y="374">computation &#8212; bought with labeled</text>
+          <text x="330" y="389">data and a search for the heads.</text>
+        </g>
+      </g>
+      <g>
+        <line x1="600" y1="278" x2="810" y2="278" stroke="#23272e" stroke-width="1"/>
+        <text x="705" y="296" text-anchor="middle" font-size="12.5" font-weight="600" fill="#23272e">The weights &#8212; free at deployment</text>
+        <g font-size="11" fill="#6b7280">
+          <text x="600" y="314">A projection can be folded into every</text>
+          <text x="600" y="329">matrix that writes to the stream:</text>
+          <text x="600" y="344">nothing to hook, no inference-time</text>
+          <text x="600" y="359">cost &#8212; and the model permanently</text>
+          <text x="600" y="374">cannot represent the direction.</text>
+        </g>
+      </g>
+
+      <!-- schematic disclaimer -->
+      <text x="870" y="412" text-anchor="end" font-size="9.5" fill="#9aa2ad" font-style="italic">schematic &#8212; one token position; SAE basis shares the stream site</text>
+    </svg>
+  </figure>

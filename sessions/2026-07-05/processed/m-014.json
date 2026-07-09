@@ -1,0 +1,28 @@
+{
+  "type": "message",
+  "role": "user",
+  "thread": "t-002",
+  "id": "m-014",
+  "newThread": false,
+  "time": "2026-07-06T18:49:17.894Z",
+  "text": "",
+  "annotations": [
+    {
+      "kind": "comment",
+      "target": {
+        "suggestion": "s-t-002-1"
+      },
+      "quote": "Deliver the stream-as-bottleneck reason in the section's opening paragraph",
+      "comment": "Man, we just discussed that this is not \"The place where steering happens\" wtf."
+    },
+    {
+      "kind": "comment",
+      "target": {
+        "suggestion": "s-t-002-2"
+      },
+      "quote": "Add the effort-vs-precision trade-off with an attachment-sites diagram",
+      "comment": "This diagram is horrendous. The text is good. Pleaase find some decent diagram of the transformer architecture. Something similar to the original image from \"Attention is all you need\" might be the best since people are used to it, but something similar could do."
+    }
+  ],
+  "context": null
+}

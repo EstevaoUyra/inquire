@@ -1,0 +1,10 @@
+{
+  "type": "message",
+  "role": "user",
+  "thread": "t-001",
+  "id": "m-029",
+  "newThread": false,
+  "time": "2026-07-07T11:31:35.678Z",
+  "text": "Redo this with the new line framework",
+  "context": null
+}

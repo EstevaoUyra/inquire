@@ -1,0 +1,10 @@
+{
+  "type": "message",
+  "role": "user",
+  "thread": "t-002",
+  "id": "m-026",
+  "newThread": false,
+  "time": "2026-07-07T11:06:58.045Z",
+  "text": "I want you to use this structure for the image in the end: https://miro.medium.com/v2/resize:fit:876/1*7sjcgd_nyODdLbZSxyxz_g.png\n\nThis is the current architecture of transformer blocks.",
+  "context": null
+}

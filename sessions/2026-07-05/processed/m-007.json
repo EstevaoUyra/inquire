@@ -1,0 +1,10 @@
+{
+  "type": "message",
+  "role": "user",
+  "thread": "t-001",
+  "id": "m-007",
+  "newThread": false,
+  "time": "2026-07-06T17:55:24.755Z",
+  "text": "I prefer A.",
+  "context": null
+}

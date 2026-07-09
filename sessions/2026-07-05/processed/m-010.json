@@ -1,0 +1,10 @@
+{
+  "type": "message",
+  "role": "user",
+  "thread": "t-001",
+  "id": "m-010",
+  "newThread": false,
+  "time": "2026-07-06T18:22:24.970Z",
+  "text": "I'm sure I have seen figures showing exacly that in the past. However, in this case we should build this upon what we already have, right? \nWe already have an image showing the residual stream, and it displays the residual stream exactly how we want. \n\nMaybe what we should do is to create a new image based on the first. Before we do that, please check something to me. Does attention really write directly into the residual stream? I thought attention would just save some internal result to pass through MLP, and the MLP would save to the residual stream",
+  "context": null
+}

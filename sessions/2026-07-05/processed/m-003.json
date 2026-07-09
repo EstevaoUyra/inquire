@@ -1,0 +1,10 @@
+{
+  "type": "message",
+  "role": "user",
+  "thread": "t-002",
+  "id": "m-003",
+  "newThread": false,
+  "time": "2026-07-06T17:26:06.731Z",
+  "text": "Are these the only options for activation steering? At the attention head + at the residual stream? Why do they choose each option?",
+  "context": null
+}

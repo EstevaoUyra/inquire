@@ -1,0 +1,10 @@
+{
+  "type": "message",
+  "role": "user",
+  "thread": "t-001",
+  "id": "m-036",
+  "newThread": false,
+  "time": "2026-07-07T20:42:52.459Z",
+  "text": "The lines going down should not be as strong. Also make the arrows from the left closer together",
+  "context": null
+}

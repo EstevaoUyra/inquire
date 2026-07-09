@@ -1,0 +1,127 @@
+<svg viewBox="0 0 860 610" xmlns="http://www.w3.org/2000/svg" font-family="ui-sans-serif, system-ui, -apple-system, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="bB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#4a6fa5"/></marker>
+    <marker id="bG" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#8c9bb3"/></marker>
+    <g id="bPlus"><circle r="11" fill="#e3eaf3" stroke="#4a6fa5" stroke-width="1.5"/><path d="M -5 0 H 5 M 0 -5 V 5" stroke="#4a6fa5" stroke-width="1.8" stroke-linecap="round"/></g>
+  </defs>
+  <rect x="0" y="0" width="860" height="610" fill="#ffffff"/>
+
+  <!-- N x bracket -->
+  <path d="M 42 250 q -9 0 -9 9 V 545 q 0 9 9 9" fill="none" stroke="#8c9bb3" stroke-width="1.4"/>
+  <text x="22" y="402" text-anchor="middle" font-size="12.5" fill="#6b7280" transform="rotate(-90 22 402)">repeated at every layer</text>
+
+  <!-- residual spine -->
+  <g stroke="#4a6fa5" stroke-width="2" fill="none">
+    <line x1="235" y1="584" x2="235" y2="568" marker-end="url(#bB)"/>
+    <line x1="235" y1="452" x2="235" y2="443" marker-end="url(#bB)"/>
+    <line x1="235" y1="419" x2="235" y2="385" marker-end="url(#bB)"/>
+    <line x1="235" y1="300" x2="235" y2="291" marker-end="url(#bB)"/>
+    <line x1="235" y1="259" x2="235" y2="210" marker-end="url(#bB)"/>
+  </g>
+  <!-- bypasses -->
+  <g stroke="#4a6fa5" stroke-width="2" fill="none">
+    <line x1="235" y1="570" x2="56" y2="570"/><line x1="56" y1="570" x2="56" y2="430"/><line x1="56" y1="430" x2="222" y2="430" marker-end="url(#bB)"/>
+    <line x1="235" y1="402" x2="56" y2="402"/><line x1="56" y1="402" x2="56" y2="270"/><line x1="56" y1="270" x2="222" y2="270" marker-end="url(#bB)"/>
+  </g>
+  <circle cx="235" cy="570" r="2.6" fill="#4a6fa5"/>
+  <circle cx="235" cy="402" r="2.6" fill="#4a6fa5"/>
+  <text x="253" y="596" font-size="12.5" fill="#4a6fa5">h &#8212; the residual stream</text>
+  <text x="253" y="203" font-size="12" fill="#6b7280">up to layer &#8467;+1</text>
+
+  <!-- ===== Multi-Head Attention block (opened) ===== -->
+  <rect x="70" y="452" width="330" height="116" rx="9" fill="#fff" stroke="#4a6fa5" stroke-width="1.5"/>
+  <text x="235" y="470" text-anchor="middle" font-size="13" font-weight="600" fill="#23272e">Multi-Head Attention</text>
+  <!-- head boxes -->
+  <g font-size="10" fill="#23272e" text-anchor="middle">
+    <rect x="82" y="496" width="50" height="22" rx="4" fill="#fff" stroke="#8c9bb3"/><text x="107" y="511">head&#8321;</text>
+    <rect x="140" y="496" width="50" height="22" rx="4" fill="#fdf1ea" stroke="#d9622b" stroke-width="1.6"/><text x="165" y="511" fill="#d9622b" font-weight="700">head&#8322;</text>
+    <text x="212" y="511" fill="#8c9bb3">&#8943;</text>
+    <rect x="228" y="496" width="52" height="22" rx="4" fill="#fff" stroke="#8c9bb3"/><text x="254" y="511">head&#8341;</text>
+  </g>
+  <!-- fan into W_O -->
+  <g stroke="#8c9bb3" stroke-width="1.3" fill="none">
+    <line x1="132" y1="507" x2="326" y2="507" marker-end="url(#bG)"/>
+    <line x1="190" y1="507" x2="326" y2="507" marker-end="url(#bG)"/>
+    <line x1="280" y1="507" x2="326" y2="507" marker-end="url(#bG)"/>
+  </g>
+  <!-- W_O box -->
+  <rect x="328" y="494" width="52" height="26" rx="4" fill="#fdf1ea" stroke="#d9622b" stroke-width="1.6"/>
+  <text x="354" y="511" text-anchor="middle" font-size="11" fill="#d9622b" font-weight="700">W&#8338;</text>
+  <!-- W_O up to block top (delta) -->
+  <path d="M354,494 V466 H235" stroke="#8c9bb3" stroke-width="1.3" fill="none" marker-end="url(#bG)"/>
+  <text x="120" y="540" font-size="10.5" fill="#6b7280" font-family="ui-monospace, Menlo, monospace">head&#7522; = Attn(W<tspan baseline-shift="sub" font-size="8">Q</tspan>h, W<tspan baseline-shift="sub" font-size="8">K</tspan>h, W<tspan baseline-shift="sub" font-size="8">V</tspan>h)</text>
+  <text x="120" y="556" font-size="12" fill="#23272e" font-family="ui-monospace, Menlo, monospace">&#916; = ( head&#8321; &#8943; head&#8341; ) <tspan fill="#d9622b" font-weight="700">W<tspan baseline-shift="sub" font-size="9">O</tspan></tspan></text>
+
+  <!-- Add &amp; Norm 1 -->
+  <circle cx="235" cy="430" r="14" fill="none" stroke="#d9622b" stroke-width="2"/>
+  <use href="#bPlus" x="235" y="430"/>
+  <text x="255" y="427" font-size="11.5" fill="#23272e" font-family="ui-monospace, Menlo, monospace">h &#8592; h + &#916;</text>
+  <text x="255" y="440" font-size="9.5" fill="#6b7280">Add &amp; Norm</text>
+
+  <!-- ===== Feed Forward block (opened) ===== -->
+  <rect x="70" y="300" width="330" height="82" rx="9" fill="#fff" stroke="#4a6fa5" stroke-width="1.5"/>
+  <text x="235" y="318" text-anchor="middle" font-size="13" font-weight="600" fill="#23272e">Feed Forward</text>
+  <g font-size="11" text-anchor="middle">
+    <rect x="96" y="332" width="52" height="24" rx="4" fill="#fff" stroke="#8c9bb3"/><text x="122" y="348" fill="#23272e">W<tspan baseline-shift="sub" font-size="8">in</tspan></text>
+    <circle cx="188" cy="344" r="12" fill="#fff" stroke="#8c9bb3"/><text x="188" y="348" fill="#6b7280">&#963;</text>
+    <rect x="228" y="332" width="52" height="24" rx="4" fill="#fdf1ea" stroke="#d9622b" stroke-width="1.6"/><text x="254" y="348" fill="#d9622b" font-weight="700">W<tspan baseline-shift="sub" font-size="8">out</tspan></text>
+  </g>
+  <g stroke="#8c9bb3" stroke-width="1.3" fill="none">
+    <line x1="148" y1="344" x2="174" y2="344" marker-end="url(#bG)"/>
+    <line x1="200" y1="344" x2="226" y2="344" marker-end="url(#bG)"/>
+    <path d="M254,332 V310 H235" marker-end="url(#bG)"/>
+  </g>
+  <text x="120" y="373" font-size="12" fill="#23272e" font-family="ui-monospace, Menlo, monospace">&#916; = <tspan fill="#d9622b" font-weight="700">W<tspan baseline-shift="sub" font-size="9">out</tspan></tspan> &#963;( W<tspan baseline-shift="sub" font-size="9">in</tspan> h )</text>
+
+  <!-- Add &amp; Norm 2 -->
+  <circle cx="235" cy="270" r="14" fill="none" stroke="#d9622b" stroke-width="2"/>
+  <use href="#bPlus" x="235" y="270"/>
+  <text x="255" y="267" font-size="11.5" fill="#23272e" font-family="ui-monospace, Menlo, monospace">h &#8592; h + &#916;</text>
+  <text x="255" y="280" font-size="9.5" fill="#6b7280">Add &amp; Norm</text>
+
+  <!-- ===== notes with explicit leaders ===== -->
+  <!-- weights -->
+  <path d="M380,505 H408 V196 H478" stroke="#9aa2ad" stroke-width="1" stroke-dasharray="4 3" fill="none"/>
+  <path d="M280,344 H420 V206 H478" stroke="#9aa2ad" stroke-width="1" stroke-dasharray="4 3" fill="none"/>
+  <g>
+    <rect x="480" y="118" width="372" height="126" rx="8" fill="#f7f9fb" stroke="#d5dae0"/>
+    <rect x="480" y="118" width="4" height="126" fill="#d9622b"/>
+    <text x="498" y="140" font-size="13" font-weight="700" fill="#23272e">The write matrices (<tspan fill="#d9622b" font-family="ui-monospace, Menlo, monospace">W<tspan baseline-shift="sub" font-size="9">O</tspan></tspan>, <tspan fill="#d9622b" font-family="ui-monospace, Menlo, monospace">W<tspan baseline-shift="sub" font-size="9">out</tspan></tspan>)</text>
+    <g font-size="11.5" fill="#4b5563">
+      <text x="498" y="162">The only matrices that write into the stream. Fold a</text>
+      <text x="498" y="180">projection into them and nothing is hooked at run time,</text>
+      <text x="498" y="198">no inference-time cost &#8212; the model simply can no longer</text>
+      <text x="498" y="216">represent the direction (Arditi et al.&#8217;s refusal ablation).</text>
+      <text x="498" y="234" font-style="italic" fill="#6b7280">Free at deployment; nothing left to tune.</text>
+    </g>
+  </g>
+  <!-- head -->
+  <path d="M165,496 V486 H430 V330 H478" stroke="#9aa2ad" stroke-width="1" stroke-dasharray="4 3" fill="none"/>
+  <g>
+    <rect x="480" y="262" width="372" height="122" rx="8" fill="#f7f9fb" stroke="#d5dae0"/>
+    <rect x="480" y="262" width="4" height="122" fill="#d9622b"/>
+    <text x="498" y="284" font-size="13" font-weight="700" fill="#23272e">One head&#8217;s output (<tspan fill="#d9622b" font-family="ui-monospace, Menlo, monospace">head<tspan baseline-shift="sub" font-size="9">i</tspan></tspan>) &#8212; surgical</text>
+    <g font-size="11.5" fill="#4b5563">
+      <text x="498" y="307">Precision and evidence: ITI&#8217;s probes found truthfulness</text>
+      <text x="498" y="325">in a few dozen heads out of a thousand; shifting only</text>
+      <text x="498" y="343">those touches far less of the computation than a stream-</text>
+      <text x="498" y="361">wide push &#8212; bought with labeled data and a search for</text>
+      <text x="498" y="379">the right heads.</text>
+    </g>
+  </g>
+  <!-- stream -->
+  <path d="M249,430 H460 V470 H478" stroke="#9aa2ad" stroke-width="1" stroke-dasharray="4 3" fill="none"/>
+  <g>
+    <rect x="480" y="402" width="372" height="122" rx="8" fill="#f7f9fb" stroke="#d5dae0"/>
+    <rect x="480" y="402" width="4" height="122" fill="#d9622b"/>
+    <text x="498" y="424" font-size="13" font-weight="700" fill="#23272e">The stream (the <tspan fill="#4a6fa5">&#8853;</tspan>) &#8212; cheap &amp; coarse</text>
+    <g font-size="11.5" fill="#4b5563">
+      <text x="498" y="447">One hook between two layers, and a contrast pair yields</text>
+      <text x="498" y="465">a direction with no training at all. ActAdd, CAA and</text>
+      <text x="498" y="483">feature clamping all write here &#8212; but the push is felt</text>
+      <text x="498" y="501">by everything downstream.</text>
+    </g>
+  </g>
+
+  <text x="844" y="600" text-anchor="end" font-size="9.5" fill="#9aa2ad" font-style="italic">schematic &#8212; one layer, one token position; orange marks where steering can attach</text>
+</svg>

@@ -1,0 +1,10 @@
+{
+  "type": "message",
+  "role": "user",
+  "thread": "t-001",
+  "id": "m-031",
+  "newThread": false,
+  "time": "2026-07-07T20:23:22.898Z",
+  "text": "The lines sending context to the attention blocks are multiplied, which doesn't make sense. It's a single line with 3 parting lines. Please rephrase back to me so I know you understood.",
+  "context": null
+}

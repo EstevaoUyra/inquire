@@ -1,0 +1,10 @@
+{
+  "id": "s-t-002-4",
+  "thread": "t-002",
+  "title": "Add the why-steering-targets-the-stream reasoning at the end of the section, not the opening",
+  "note": "Companion to s-t-002-1: the backbone framing now opens the section on its own terms, so this closes it with the actual reason ActAdd/CAA/SAE clamping pick the stream as their attachment site — non-hedged, per m-017. Placed right after fig-stream-attn, before the 100-words aside box.",
+  "type": "insert-after",
+  "anchor_html": "attention also reads its own position</text>\n    </svg>\n  </figure>",
+  "quote": "attention also reads its own position",
+  "content": "\n\n  <p>\n    That backbone role is exactly why the techniques this article walks\n    through — ActAdd, CAA, SAE feature clamping — all target the stream\n    rather than something else. A contrast pair — one prompt with the\n    behavior, one without — gives you a steering direction for free: record\n    the stream at both, subtract, done, no probe and no training\n    involved<d-cite key=\"turner2023actadd\"></d-cite><d-cite key=\"rimsky2023caa\"></d-cite>.\n    And because every block reads from the stream and every block writes\n    into it, a vector added there is guaranteed to reach every later layer,\n    whatever the model still has left to compute — you never need to know\n    which head or neuron would have done the job. Costs nothing to obtain,\n    costs nothing to apply: both are properties of this one site, which is\n    why ActAdd, CAA, and SAE clamping all live here. Methods that leave the\n    stream — steering one attention head, folding a direction into the\n    weights — buy real advantages, but pay for them in exactly what the\n    stream gets for free, as the design-space section works out.\n  </p>"
+}

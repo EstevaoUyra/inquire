@@ -1,0 +1,7 @@
+      <path data-conn="readA" stroke="#8c9bb3" stroke-width="1.4" stroke-dasharray="4 3" fill="none" marker-end="url(#sit-g)" d="M 200 71 C 200 85.7, 200 127.7, 200 113"/>
+      <path data-conn="writeA" stroke="#8c9bb3" stroke-width="1.4" fill="none" marker-end="url(#sit-g)" d="M 250 111 C 250 93.5, 250 43.5, 250 61"/>
+      <path data-conn="readM" stroke="#8c9bb3" stroke-width="1.4" stroke-dasharray="4 3" fill="none" marker-end="url(#sit-g)" d="M 500 71 C 500 85.7, 500 127.7, 500 113"/>
+      <path data-conn="writeM" stroke="#8c9bb3" stroke-width="1.4" fill="none" marker-end="url(#sit-g)" d="M 550 111 C 550 93.5, 550 43.5, 550 61"/>
+      <path data-conn="leaderStream" stroke="#9aa2ad" stroke-width="1" stroke-dasharray="4 3" fill="none" d="M 100 75 C 100 142.64, 165 189.36, 165 257"/>
+      <path data-conn="leaderHead" stroke="#9aa2ad" stroke-width="1" stroke-dasharray="4 3" fill="none" d="M 278 155 C 278 220.53, 435 191.47, 435 257"/>
+      <path data-conn="leaderWeights" stroke="#9aa2ad" stroke-width="1" stroke-dasharray="4 3" fill="none" d="M 578 155 C 578 212.01, 705 199.99, 705 257"/>
