@@ -1,4 +1,8 @@
-# Throwaway candidate renders / working files from figure iteration.
-# Real provenance (answers, suggestions, assets, processed, threads.json,
-# chat.jsonl) is kept.
+# Sessions are runtime working data from interactive-post runs.
+# Ignore future session directories; the two below stay committed for reference.
+sessions/*/
+!sessions/2026-07-04/
+!sessions/2026-07-05/
+
+# Within the kept sessions, scratch/ is throwaway candidate renders.
 sessions/*/scratch/
