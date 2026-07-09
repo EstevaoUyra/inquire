@@ -1,0 +1,415 @@
+/* inquire client — pinned threads sidebar. Styled to sit quietly next to a
+   Distill-template article. */
+
+:root {
+  --inq-accent: #d9622b;
+  --inq-ink: #23272e;
+  --inq-border: #d5dae0;
+  --inq-soft: #f0f2f5;
+  --inq-w: 400px;
+}
+
+/* shift article when the panel is open (wide screens only) */
+@media (min-width: 1400px) {
+  html.inq-shift body { margin-right: var(--inq-w); }
+}
+
+/* phones: panel takes the whole screen, no drag-resize */
+@media (max-width: 767px) {
+  :root { --inq-w: 100vw; }
+  .inq-panel { border-left: none; }
+  .inq-resize { display: none; }
+  .inq-input { font-size: 16px; } /* <16px makes iOS zoom the page on focus */
+  .inq-sug-ta { font-size: 16px; }
+}
+
+/* ------------------------------------------------------------- toggle */
+.inq-toggle {
+  position: fixed; bottom: 20px; right: 20px; z-index: 9000;
+  font: 600 14px/1 sans-serif; color: #fff;
+  background: var(--inq-ink); border: none; border-radius: 999px;
+  padding: 11px 18px; cursor: pointer;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.25);
+}
+.inq-toggle:hover { background: var(--inq-accent); }
+.inq-panel.open ~ .inq-toggle { display: none; }
+
+/* -------------------------------------------------------------- panel */
+.inq-panel {
+  position: fixed; top: 0; right: calc(-1 * var(--inq-w) - 20px); bottom: 0;
+  width: var(--inq-w); z-index: 9500;
+  display: flex; flex-direction: column;
+  background: #fff; border-left: 1px solid var(--inq-border);
+  box-shadow: -4px 0 24px rgba(0, 0, 0, 0.08);
+  transition: right 0.22s ease;
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+  color: var(--inq-ink);
+}
+.inq-panel.open { right: 0; }
+.inq-panel.inq-resizing { transition: none; user-select: none; }
+
+/* drag-to-resize grip on the panel's left edge */
+.inq-resize {
+  position: absolute; left: 0; top: 0; bottom: 0; width: 7px;
+  cursor: col-resize; z-index: 2;
+}
+.inq-resize:hover { background: rgba(217, 98, 43, 0.25); }
+.inq-panel.inq-resizing .inq-resize { background: rgba(217, 98, 43, 0.4); }
+
+.inq-head {
+  display: flex; align-items: center; gap: 8px;
+  padding: 12px 16px; border-bottom: 1px solid var(--inq-border);
+}
+.inq-title { font-size: 14px; font-weight: 700; letter-spacing: 0.05em; flex: 1; }
+.inq-back {
+  border: none; background: none; font-size: 18px; line-height: 1;
+  cursor: pointer; color: #6b7280; padding: 0 2px;
+}
+.inq-back:hover { color: var(--inq-ink); }
+.inq-close {
+  border: none; background: none; font-size: 22px; line-height: 1;
+  cursor: pointer; color: #6b7280; padding: 0 4px;
+}
+.inq-close:hover { color: var(--inq-ink); }
+
+/* anchor context strip shown at the top of a thread */
+.inq-anchorbar {
+  padding: 8px 16px; font-size: 12px; font-style: italic; color: #6b7280;
+  background: rgba(217, 98, 43, 0.07);
+  border-bottom: 1px solid var(--inq-border);
+  border-left: 3px solid var(--inq-accent);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+
+/* --------------------------------------------------------- thread list */
+.inq-body { flex: 1; overflow-y: auto; padding: 14px; }
+.inq-empty { color: #6b7280; font-size: 13px; padding: 8px 4px; line-height: 1.5; }
+
+.inq-item {
+  border: 1px solid var(--inq-border); border-radius: 10px;
+  padding: 9px 12px; margin-bottom: 8px; cursor: pointer;
+}
+.inq-item:hover { border-color: var(--inq-accent); background: rgba(217, 98, 43, 0.04); }
+.inq-item-anchor {
+  font-size: 12px; font-style: italic; color: #6b7280;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.inq-item-last {
+  font-size: 12.5px; margin-top: 3px; color: var(--inq-ink);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.inq-item-unread { border-color: var(--inq-accent); }
+.inq-item-unread .inq-item-last { font-weight: 600; }
+
+.inq-newchat {
+  display: block; width: 100%; margin-top: 4px;
+  border: 1px dashed var(--inq-border); border-radius: 10px; background: none;
+  padding: 9px; font: 500 13px sans-serif; color: #6b7280; cursor: pointer;
+}
+.inq-newchat:hover { border-color: var(--inq-accent); color: var(--inq-accent); }
+
+/* ----------------------------------------------------------- messages */
+.inq-msg { margin: 0 0 10px; font-size: 13.5px; line-height: 1.5; }
+
+.inq-q {
+  background: var(--inq-soft); border-radius: 10px 10px 2px 10px;
+  padding: 8px 12px; margin-left: 36px;
+}
+.inq-a {
+  border-left: 3px solid var(--inq-accent); border-radius: 2px 10px 10px 2px;
+  background: rgba(217, 98, 43, 0.06);
+  padding: 8px 12px; margin-right: 36px;
+}
+.inq-a.inq-pending { color: #6b7280; font-style: italic; }
+.inq-a p { margin: 0 0 8px; }
+.inq-a p:last-child { margin-bottom: 0; }
+.inq-a pre {
+  background: var(--inq-ink); color: #e5e7eb; border-radius: 8px;
+  padding: 10px; overflow-x: auto; font-size: 12px;
+}
+.inq-a code { font-family: ui-monospace, Menlo, monospace; font-size: 0.92em; }
+.inq-a p code, .inq-a li code {
+  background: var(--inq-soft); padding: 1px 4px; border-radius: 4px;
+}
+.inq-a img { max-width: 100%; border-radius: 8px; border: 1px solid var(--inq-border); }
+.inq-a ul, .inq-a ol { margin: 0 0 8px; padding-left: 20px; }
+.inq-a blockquote {
+  margin: 0 0 8px; padding-left: 10px; color: #6b7280;
+  border-left: 2px solid var(--inq-border);
+}
+.inq-a h3, .inq-a h4, .inq-a h5, .inq-a h6 { margin: 10px 0 4px; font-size: 13.5px; }
+
+.inq-stopbtn {
+  border: 1px solid var(--inq-border); background: #fff; border-radius: 999px;
+  font: 600 11px sans-serif; color: #c62828; cursor: pointer;
+  padding: 2px 8px; margin-left: 8px; vertical-align: 1px;
+}
+.inq-stopbtn:hover { border-color: #c62828; background: rgba(198, 40, 40, 0.06); }
+
+.inq-spin {
+  display: inline-block; width: 11px; height: 11px; vertical-align: -1px;
+  border: 2px solid var(--inq-border); border-top-color: var(--inq-accent);
+  border-radius: 50%; animation: inq-rot 0.8s linear infinite;
+}
+@keyframes inq-rot { to { transform: rotate(360deg); } }
+
+/* ----------------------------------------------- span annotations */
+/* pending marks on selected text (transient: reset on send) */
+.inq-ann { border-radius: 3px; padding: 0 1px; cursor: pointer; }
+.inq-ann-like { background: rgba(46, 125, 50, 0.16); box-shadow: 0 1.5px 0 rgba(46, 125, 50, 0.55); }
+.inq-ann-dislike { background: rgba(198, 40, 40, 0.14); box-shadow: 0 1.5px 0 rgba(198, 40, 40, 0.5); }
+.inq-ann-comment { background: rgba(217, 98, 43, 0.15); box-shadow: 0 1.5px 0 rgba(217, 98, 43, 0.55); }
+
+/* hover menu on selection */
+.inq-annbar {
+  position: absolute; z-index: 9700; display: flex; gap: 2px; align-items: center;
+  background: #fff; border: 1px solid var(--inq-border); border-radius: 999px;
+  padding: 3px 6px; box-shadow: 0 3px 14px rgba(0, 0, 0, 0.18);
+}
+.inq-annbar button {
+  border: none; background: none; font-size: 15px; cursor: pointer;
+  padding: 2px 5px; border-radius: 6px; line-height: 1;
+}
+.inq-annbar button:hover { background: var(--inq-soft); }
+.inq-anninput {
+  border: 1px solid var(--inq-border); border-radius: 8px; outline: none;
+  font: 12.5px sans-serif; padding: 4px 8px; width: 190px;
+}
+.inq-anninput:focus { border-color: var(--inq-accent); }
+.inq-annview {
+  font: 12.5px sans-serif; color: var(--inq-ink); padding: 0 4px;
+  max-width: 260px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.inq-annview-c { color: #6b7280; }
+.inq-annx {
+  border: none; background: none; cursor: pointer; color: #c62828;
+  font-size: 13px; padding: 2px 6px; border-radius: 6px;
+}
+.inq-annx:hover { background: rgba(198, 40, 40, 0.08); }
+
+/* sent annotations render as reply-like messages in the chat */
+.inq-umsg { margin: 0 0 10px; }
+.inq-umsg .inq-msg { margin-bottom: 0; }
+.inq-annmsg {
+  margin: 0 0 4px 52px; padding: 5px 10px; font-size: 12.5px; line-height: 1.45;
+  border-radius: 10px 10px 2px 10px; background: var(--inq-soft);
+  border-right: 3px solid var(--inq-border);
+}
+.inq-annmsg-like { border-right-color: #2e7d32; }
+.inq-annmsg-dislike { border-right-color: #c62828; }
+.inq-annmsg-comment { border-right-color: var(--inq-accent); }
+.inq-annmsg-icon { margin-right: 5px; font-size: 12px; }
+.inq-annmsg-quote { font-style: italic; color: #6b7280; }
+.inq-annmsg-note { margin-top: 3px; color: var(--inq-ink); }
+
+/* --------------------------------------------------- suggestions --- */
+/* the block a suggestion proposes to change */
+.inq-sug-mark {
+  outline: 2px dashed rgba(124, 77, 255, 0.45); outline-offset: 6px;
+  border-radius: 4px;
+}
+/* the suggestion card, inline in the article flow */
+.inq-sug {
+  margin: 14px 0 22px; padding: 12px 16px;
+  border: 1px solid rgba(124, 77, 255, 0.4); border-left: 4px solid #7c4dff;
+  border-radius: 10px; background: rgba(124, 77, 255, 0.05);
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+}
+.inq-sug-head { font: 700 13px sans-serif; color: #5e35b1; margin-bottom: 4px; }
+.inq-sug-thread {
+  font-weight: 600; font-size: 11px; background: rgba(124, 77, 255, 0.12);
+  padding: 1px 7px; border-radius: 999px;
+}
+.inq-sug-note { font-size: 12.5px; color: #6b7280; margin-bottom: 8px; }
+.inq-sug-preview {
+  background: #fff; border: 1px solid var(--inq-border); border-radius: 8px;
+  padding: 10px 14px; margin-bottom: 10px;
+}
+.inq-sug-actions { display: flex; align-items: center; gap: 8px; }
+.inq-sug-accept {
+  border: none; background: #5e35b1; color: #fff; border-radius: 999px;
+  font: 600 12.5px sans-serif; padding: 6px 16px; cursor: pointer;
+}
+.inq-sug-accept:hover { background: #7c4dff; }
+.inq-sug-comment {
+  border: 1px solid var(--inq-border); background: #fff; border-radius: 999px;
+  font: 600 12.5px sans-serif; color: var(--inq-ink); padding: 5px 12px; cursor: pointer;
+}
+.inq-sug-comment:hover { border-color: #7c4dff; }
+.inq-sug-pending { font-size: 12px; color: #6b7280; }
+
+/* ------------------------------------------------------------ compose */
+.inq-compose { border-top: 1px solid var(--inq-border); padding: 10px 12px; }
+.inq-input {
+  width: 100%; box-sizing: border-box; resize: vertical;
+  min-height: 64px; max-height: 55vh;
+  border: 1px solid var(--inq-border); border-radius: 10px;
+  padding: 9px 11px; font: 13.5px/1.4 inherit; color: var(--inq-ink);
+  outline: none;
+}
+.inq-input:focus { border-color: var(--inq-accent); }
+
+/* ----------------------------------------------- connector edit mode */
+.inq-handle {
+  fill: rgba(124, 77, 255, 0.35); stroke: #7c4dff; stroke-width: 1.5;
+  cursor: grab;
+}
+.inq-handle:hover { fill: rgba(124, 77, 255, 0.6); }
+.inq-linepanel {
+  position: absolute; z-index: 9600; background: #fff;
+  border: 1px solid rgba(124, 77, 255, 0.5); border-radius: 10px;
+  padding: 10px 14px; font: 12.5px sans-serif; color: var(--inq-ink);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.15);
+  display: flex; flex-direction: column; gap: 6px; min-width: 260px;
+}
+.inq-linepanel-t { font-weight: 700; color: #5e35b1; }
+.inq-linepanel label { display: flex; align-items: center; gap: 8px; }
+.inq-linepanel input[type=range] { flex: 1; }
+.inq-linepanel-a { display: flex; gap: 8px; margin-top: 4px; }
+.inq-linepanel-a button {
+  border: none; border-radius: 999px; padding: 5px 14px; cursor: pointer;
+  font: 600 12px sans-serif;
+}
+.inq-linepanel-a [data-save] { background: #5e35b1; color: #fff; }
+.inq-linepanel-a [data-cancel] { background: var(--inq-soft); color: var(--inq-ink); }
+
+/* -------------------------------------------------------------- chips */
+.inq-chip, .inq-figbtn {
+  position: absolute; z-index: 9600;
+  font: 600 12.5px/1 sans-serif; color: #fff;
+  background: var(--inq-ink); border: none; border-radius: 999px;
+  padding: 7px 12px; cursor: pointer;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.22);
+}
+.inq-chip:hover, .inq-figbtn:hover { background: var(--inq-accent); }
+
+/* ----------------------------------------------- pins and highlights */
+.inq-hl-layer, .inq-pin-layer {
+  position: absolute; top: 0; left: 0; width: 0; height: 0;
+}
+.inq-hl {
+  position: absolute; pointer-events: none; z-index: 5;
+  background: rgba(217, 98, 43, 0.16); border-radius: 2px;
+  mix-blend-mode: multiply;
+}
+.inq-hl.inq-active { background: rgba(217, 98, 43, 0.30); }
+.inq-hl-box {
+  position: absolute; pointer-events: none; z-index: 5;
+  border: 2px solid rgba(217, 98, 43, 0.45); border-radius: 10px;
+  background: rgba(217, 98, 43, 0.05);
+}
+.inq-hl-box.inq-active {
+  border-color: rgba(217, 98, 43, 0.8); background: rgba(217, 98, 43, 0.10);
+}
+.inq-pin {
+  position: absolute; z-index: 9400;
+  width: 26px; height: 26px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; line-height: 1; cursor: pointer;
+  color: var(--inq-accent);
+  background: rgba(217, 98, 43, 0.18);
+  border: 1.5px solid rgba(217, 98, 43, 0.55);
+}
+.inq-pin:hover { background: rgba(217, 98, 43, 0.35); }
+.inq-pin.inq-active { background: var(--inq-accent); color: #fff; }
+.inq-pin.inq-unread::after {
+  content: ''; position: absolute; top: -3px; right: -3px;
+  width: 9px; height: 9px; border-radius: 50%;
+  background: var(--inq-accent); border: 1.5px solid #fff;
+}
+/* anchor text changed since the chat was pinned: keep the pin, mark it */
+.inq-pin.inq-orphan { border-style: dashed; opacity: 0.75; }
+
+/* ---- paragraph edit pen ---- */
+.inq-pen {
+  position: absolute; z-index: 9997;
+  width: 24px; height: 24px; padding: 0;
+  border: 1px solid #d9c09a; border-radius: 50%;
+  background: #fff8ec; color: #b07a2a; font-size: 13px; line-height: 1;
+  cursor: pointer; box-shadow: 0 1px 3px rgba(0,0,0,.12);
+}
+.inq-pen:hover { background: #ffedd0; }
+p.inq-editing {
+  outline: 2px solid #e8b45a; outline-offset: 4px;
+  background: #fffaf0; border-radius: 2px;
+}
+.inq-editctl {
+  position: absolute; z-index: 9998;
+  display: flex; gap: 6px; align-items: center;
+  background: #fff; border: 1px solid #ddd; border-radius: 6px;
+  padding: 4px 8px; box-shadow: 0 2px 8px rgba(0,0,0,.15);
+  font-size: 12px;
+}
+.inq-editctl button {
+  border: 1px solid #ccc; border-radius: 4px; background: #fafafa;
+  padding: 2px 10px; cursor: pointer; font-size: 12px;
+}
+.inq-editctl [data-save] { background: #e8f3e8; border-color: #9dc79d; }
+.inq-editctl-note { color: #999; font-size: 11px; }
+
+/* ---- suggestion: request change + accept with edits ---- */
+.inq-sug-ta {
+  display: block; width: 100%; box-sizing: border-box;
+  min-height: 72px; resize: vertical;
+  margin: 6px 0 4px; padding: 6px 8px;
+  border: 1px solid #c9b6e4; border-radius: 6px;
+  font: inherit; font-size: 13px;
+}
+.inq-sug-ta-send {
+  border: 1px solid #a98ecb; border-radius: 4px; background: #f1eaf9;
+  padding: 3px 12px; cursor: pointer; font-size: 12px;
+}
+.inq-sug-pending { display: block; }
+.inq-sug-preview.inq-sug-editing {
+  outline: 2px solid #a98ecb; outline-offset: 3px;
+  background: #fdfbff; border-radius: 2px;
+}
+.inq-sug-editaccept, .inq-sug-editcancel {
+  border: 1px solid #c9b6e4; border-radius: 4px; background: #faf7fe;
+  padding: 3px 10px; cursor: pointer; font-size: 12px;
+}
+
+/* ---- corridor handles in line-edit mode ---- */
+.inq-handle-corr { fill: #7db8e8; stroke: #3a7fbf; cursor: grab; }
+.inq-handle-corr:active { cursor: grabbing; }
+
+/* ---- inlined candidate SVGs in the chat (line-editable) ---- */
+.inq-svgwrap {
+  position: relative; margin: 8px 0;
+  background: #fff; border: 1px solid #e4e4e4; border-radius: 6px;
+  overflow: auto;
+}
+.inq-svgwrap svg { max-width: 100%; height: auto; display: block; }
+.inq-svgwrap-edit {
+  position: absolute; top: 6px; right: 6px;
+  border: 1px solid #7db8e8; border-radius: 4px;
+  background: #eef6fd; color: #2a6496;
+  padding: 2px 8px; font-size: 11px; cursor: pointer;
+}
+.inq-svgwrap-edit:hover { background: #ddeefb; }
+
+/* ---- element-level pointing on candidates ---- */
+.inq-el-hover { stroke-width: 2.5 !important; cursor: pointer; filter: drop-shadow(0 0 2px rgba(232,150,60,.8)); }
+.inq-el-marked { filter: drop-shadow(0 0 3px rgba(232,150,60,.9)); }
+.inq-el-selected { stroke-width: 2.5 !important; filter: drop-shadow(0 0 3px rgba(58,127,191,.9)); }
+path.inq-locked { opacity: .55; filter: drop-shadow(0 0 2px rgba(200,60,60,.7)); }
+.inq-flash { animation: inq-flash-kf .8s ease-out; }
+@keyframes inq-flash-kf { 0% { box-shadow: 0 0 0 3px rgba(125,184,232,.9); } 100% { box-shadow: 0 0 0 0 rgba(125,184,232,0); } }
+
+/* ---- connector ops menu (edit mode) ---- */
+.inq-ops {
+  position: absolute; z-index: 9999;
+  background: #fff; border: 1px solid #cdd; border-radius: 8px;
+  box-shadow: 0 3px 12px rgba(0,0,0,.18);
+  padding: 8px 10px; font-size: 12px;
+  display: flex; flex-direction: column; gap: 5px; min-width: 190px;
+}
+.inq-ops-t { font-weight: 600; color: #345; font-family: monospace; }
+.inq-ops button {
+  border: 1px solid #ccd5dd; border-radius: 4px; background: #f7fafc;
+  padding: 2px 8px; cursor: pointer; font-size: 12px;
+}
+.inq-ops button:hover { background: #e8f2fa; }
+.inq-ops-row { display: flex; gap: 4px; align-items: center; color: #667; }
+.inq-ops-row button { width: 26px; }
+.inq-ops button.inq-ops-cur { background: #d9ebf9; border-color: #7db8e8; font-weight: 700; }
