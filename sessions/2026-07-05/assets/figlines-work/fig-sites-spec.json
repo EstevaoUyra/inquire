@@ -1,0 +1,28 @@
+{
+  "params": { "departK": 0.35, "arriveK": 0.35 },
+  "nodes": {
+    "pAread_top":  { "x": 200, "y": 70,  "r": 1 },
+    "pAread_bot":  { "x": 200, "y": 112, "r": 1 },
+    "pAwrite_bot": { "x": 250, "y": 112, "r": 1 },
+    "plusA":       { "x": 250, "y": 70,  "r": 9 },
+    "pMread_top":  { "x": 500, "y": 70,  "r": 1 },
+    "pMread_bot":  { "x": 500, "y": 112, "r": 1 },
+    "pMwrite_bot": { "x": 550, "y": 112, "r": 1 },
+    "plusM":       { "x": 550, "y": 70,  "r": 9 },
+    "siteStream":  { "x": 100, "y": 70,  "r": 5 },
+    "siteHead":    { "x": 278, "y": 150, "r": 5 },
+    "siteWeights": { "x": 578, "y": 150, "r": 5 },
+    "colStream":   { "x": 165, "y": 258, "r": 1 },
+    "colHead":     { "x": 435, "y": 258, "r": 1 },
+    "colWeights":  { "x": 705, "y": 258, "r": 1 }
+  },
+  "connectors": [
+    { "id": "readA",  "from": "pAread_top",  "to": "pAread_bot",  "depart": "down", "arrive": "down", "class": "read"  },
+    { "id": "writeA", "from": "pAwrite_bot", "to": "plusA",       "depart": "up",   "arrive": "up",   "class": "write" },
+    { "id": "readM",  "from": "pMread_top",  "to": "pMread_bot",  "depart": "down", "arrive": "down", "class": "read"  },
+    { "id": "writeM", "from": "pMwrite_bot", "to": "plusM",       "depart": "up",   "arrive": "up",   "class": "write" },
+    { "id": "leaderStream",  "from": "siteStream",  "to": "colStream",  "depart": "down", "arrive": "up", "class": "leader" },
+    { "id": "leaderHead",    "from": "siteHead",    "to": "colHead",    "depart": "down", "arrive": "up", "class": "leader" },
+    { "id": "leaderWeights", "from": "siteWeights", "to": "colWeights", "depart": "down", "arrive": "up", "class": "leader" }
+  ]
+}

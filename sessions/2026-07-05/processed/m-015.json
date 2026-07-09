@@ -1,0 +1,10 @@
+{
+  "type": "message",
+  "role": "user",
+  "thread": "t-001",
+  "id": "m-015",
+  "newThread": false,
+  "time": "2026-07-06T18:50:10.567Z",
+  "text": "Please I think you were stuck",
+  "context": null
+}

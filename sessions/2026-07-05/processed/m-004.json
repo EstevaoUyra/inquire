@@ -1,0 +1,10 @@
+{
+  "type": "message",
+  "role": "user",
+  "thread": "t-001",
+  "id": "m-004",
+  "newThread": false,
+  "time": "2026-07-06T17:27:35.903Z",
+  "text": "The image is still weird. You did not create a box for attention you created something different which does not make sense. And there are still floating lines on the second and third plus signals",
+  "context": null
+}

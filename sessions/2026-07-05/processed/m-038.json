@@ -1,0 +1,10 @@
+{
+  "type": "message",
+  "role": "user",
+  "thread": "t-002",
+  "id": "m-038",
+  "newThread": false,
+  "time": "2026-07-07T20:49:43.623Z",
+  "text": "Does the stream steering happens inside a layer, between the multi head attention and the feed forward, as it is being shown by the figure?",
+  "context": null
+}

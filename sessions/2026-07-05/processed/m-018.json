@@ -1,0 +1,10 @@
+{
+  "type": "message",
+  "role": "user",
+  "thread": "t-001",
+  "id": "m-018",
+  "newThread": false,
+  "time": "2026-07-06T19:03:42.718Z",
+  "text": "You didn't send me",
+  "context": null
+}

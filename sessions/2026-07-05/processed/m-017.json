@@ -1,0 +1,30 @@
+{
+  "type": "message",
+  "role": "user",
+  "thread": "t-002",
+  "id": "m-017",
+  "newThread": false,
+  "time": "2026-07-06T19:03:07.727Z",
+  "text": "This is fucking ridiculous. Change the fucking text. Let's present the residual stream and tell why some of the first steering techniques targeted it. THAT is where the learning is. Not this bullshit waving around and changing some words to make it \"not wrong\" this is ridiculous",
+  "annotations": [
+    {
+      "kind": "comment",
+      "target": {
+        "message": "a-m-014",
+        "role": "agent"
+      },
+      "quote": "the place where steering usually happens",
+      "comment": "RIDICULOUS"
+    },
+    {
+      "kind": "comment",
+      "target": {
+        "message": "a-m-014",
+        "role": "agent"
+      },
+      "quote": "that is why steering intervenes in the stream",
+      "comment": "RIDICULOUS"
+    }
+  ],
+  "context": null
+}

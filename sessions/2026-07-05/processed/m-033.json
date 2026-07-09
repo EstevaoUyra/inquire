@@ -1,0 +1,10 @@
+{
+  "type": "message",
+  "role": "user",
+  "thread": "t-001",
+  "id": "m-033",
+  "newThread": false,
+  "time": "2026-07-07T20:27:30.528Z",
+  "text": "Make sure the lines going down are close and equidistant. \nMake sure the arrow into attention comes from the left not from the top, so that the diagram is simpler and the arrowhead makes sense",
+  "context": null
+}

@@ -1,0 +1,10 @@
+{
+  "type": "message",
+  "role": "user",
+  "thread": "t-001",
+  "id": "m-020",
+  "newThread": false,
+  "time": "2026-07-06T19:21:19.839Z",
+  "text": "My problem is not with the arrowheads, it is the lines that carry the arrowheads. Specifically the ones you're using to carry the context to the attention block",
+  "context": null
+}

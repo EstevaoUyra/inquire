@@ -1,0 +1,10 @@
+{
+  "type": "message",
+  "role": "user",
+  "thread": "t-001",
+  "id": "m-023",
+  "newThread": false,
+  "time": "2026-07-06T19:28:33.290Z",
+  "text": "What about the lines with arrows being used in \"Steering with one pair of prompts\", to connect the layers with the minus sign? Or the lines used in the schematic \"Instead of writing at just one\nposition, CAA writes at every\nposition after the prompt\", to connect the steering vector with the boxes?",
+  "context": null
+}

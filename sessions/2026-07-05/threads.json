@@ -1,0 +1,14 @@
+{
+  "t-001": {
+    "agent": "ac339e81db5bbf92c",
+    "workflow_task": "wzw3caeyu",
+    "anchor": "figure fig-stream-attn \u2014 attention box request + stray whiskers + unconnected dashed reads",
+    "note": "thread-agent in workflow wf_38d40e72-ca6: opus+LOW, v2 patch protocol. Stop via TaskStop wzw3caeyu."
+  },
+  "t-002": {
+    "agent": "a347784c2faed12ec",
+    "workflow_task": "w9je4y9xm",
+    "anchor": "selection in residual-stream aside: 'is where steering intervenes' \u2014 all methods or just these?",
+    "note": "thread-agent in workflow wf_24b11dc0-62e: opus+LOW, v2 patch protocol. Stop via TaskStop w9je4y9xm."
+  }
+}

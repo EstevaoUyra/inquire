@@ -1,0 +1,10 @@
+{
+  "type": "message",
+  "role": "user",
+  "thread": "t-001",
+  "id": "m-008",
+  "newThread": false,
+  "time": "2026-07-06T17:59:19.414Z",
+  "text": "I prefer A, but I don't see what is really helping visualize. The streams are separated by the attention, and we see the process for many tokens. What is the goal of this image? What can it help visualizing?",
+  "context": null
+}

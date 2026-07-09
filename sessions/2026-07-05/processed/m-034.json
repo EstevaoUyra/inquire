@@ -1,0 +1,10 @@
+{
+  "type": "message",
+  "role": "user",
+  "thread": "t-002",
+  "id": "m-034",
+  "newThread": false,
+  "time": "2026-07-07T20:32:01.991Z",
+  "text": "We need the solid pointers. \nWe are missing a solid box around the whole transformer block. There is a float \"one layer repeated N times\" without clear reference to what it refers to. \n\nAlso, the first residual connection is overlapping with the multihead attention block in the bottom",
+  "context": null
+}

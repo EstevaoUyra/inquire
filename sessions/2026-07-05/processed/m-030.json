@@ -1,0 +1,10 @@
+{
+  "type": "message",
+  "role": "user",
+  "thread": "t-002",
+  "id": "m-030",
+  "newThread": false,
+  "time": "2026-07-07T20:18:07.844Z",
+  "text": "Second is better, but the diagram is still bad. \nStop using dashed lines. \nPut the diagram in the center, and the text distributed around. \n\nDon't leave equations floating around.",
+  "context": null
+}

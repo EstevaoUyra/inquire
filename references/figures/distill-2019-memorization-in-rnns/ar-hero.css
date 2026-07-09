@@ -1,0 +1,50 @@
+.ar-hero {
+  display: grid;
+  grid-template-columns: 1fr 80px;
+  grid-template-areas:
+    "textarea namearea";
+  margin-bottom: 10px;
+}
+
+.ar-hero:last-of-type {
+  margin-bottom: 1em;
+}
+
+.ar-hero .textarea {
+  grid-area: textarea;
+
+  font-family: monospace;
+  padding: 0.5em;
+  box-sizing: border-box;
+  background: #365d8d;
+  color: white;
+  line-height: 1.4em;
+  border-radius: 10px 0 0 10px;
+}
+
+.ar-hero .textarea span {
+  border-bottom: 0.2em solid transparent;
+  white-space: pre-wrap;
+}
+
+.ar-hero .textarea span.selected {
+  border-bottom-color: white;
+}
+
+.ar-hero .namearea {
+  grid-area: namearea;
+
+  display: flex;
+  background: #EEEEEE;
+  justify-content: center;
+  color: #555555;
+  border: 1px solid #E0E0E0;
+  border-left: none;
+  border-radius: 0 10px 10px 0;
+}
+
+.ar-hero .namearea span {
+  align-self: center;
+  line-height: 1em;
+  text-align: center;
+}

@@ -1,0 +1,10 @@
+{
+  "type": "message",
+  "role": "user",
+  "thread": "t-002",
+  "id": "m-041",
+  "newThread": false,
+  "time": "2026-07-07T21:07:55.323Z",
+  "text": "It is overlapping. And the line coming from above is overlapping also.",
+  "context": null
+}

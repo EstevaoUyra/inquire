@@ -1,0 +1,10 @@
+{
+  "type": "message",
+  "role": "user",
+  "thread": "t-002",
+  "id": "m-028",
+  "newThread": false,
+  "time": "2026-07-07T11:30:35.326Z",
+  "text": "h ← h + Rest should instead show only the Rest, and a + back into `h` whatever `h` is\n\nThe text should not be _underneath_. It should be in somewhere that makes sense. But we do want to keep the tradeoff text - you can tweak it",
+  "context": null
+}

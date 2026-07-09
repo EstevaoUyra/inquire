@@ -1,0 +1,10 @@
+{
+  "type": "message",
+  "role": "user",
+  "thread": "t-001",
+  "id": "m-013",
+  "newThread": false,
+  "time": "2026-07-06T18:42:36.732Z",
+  "text": "These are all horrible. \nFirst, make the layer a dotted line around attention and MLP, _for a single token_. Don't do these big layer boxes covering all image top to bottom. \nMake sure to have at least two layers. Three is better. \n\nThe new image should be such that if we cropped a single token from it, it should be very similar to the figure 1 from our post.",
+  "context": null
+}

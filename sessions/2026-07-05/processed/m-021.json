@@ -1,0 +1,10 @@
+{
+  "type": "message",
+  "role": "user",
+  "thread": "t-002",
+  "id": "m-021",
+  "newThread": false,
+  "time": "2026-07-06T19:24:33.113Z",
+  "text": "Which model are you running? Fable, or Sonnet? And which effort level?",
+  "context": null
+}

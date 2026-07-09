@@ -1,0 +1,10 @@
+{
+  "type": "message",
+  "role": "user",
+  "thread": "t-001",
+  "id": "m-032",
+  "newThread": false,
+  "time": "2026-07-07T20:25:39.306Z",
+  "text": "No. There are 3 lines parting from THE. One for each attention block below. \nThere should be only one line going down, branching for each token down below. \n\nRephrase back",
+  "context": null
+}
